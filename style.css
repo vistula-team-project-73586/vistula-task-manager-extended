@@ -1,0 +1,139 @@
+/* Simple styles for the Task Manager */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f8;
+    margin: 0;
+    padding: 20px;
+    color: #222;
+}
+
+.container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+section {
+    background-color: white;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+input,
+textarea,
+select {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+button {
+    padding: 8px 14px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    background-color: #2b6cb0;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #1e4e80;
+}
+
+.delete-button {
+    background-color: #c53030;
+}
+
+.delete-button:hover {
+    background-color: #9b2c2c;
+}
+
+ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+/* One task in the list */
+.task {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.task.done h3 {
+    text-decoration: line-through;
+    color: #777;
+}
+
+.task h3 {
+    margin: 0 0 5px 0;
+}
+
+.category-badge {
+    display: inline-block;
+    background-color: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+#category-list li {
+    display: inline-block;
+    background-color: #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin: 0 5px 5px 0;
+}
+
+.request-info {
+    font-size: 13px;
+    color: #555;
+    word-break: break-all;
+}
+
+#message {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Statistics page */
+.stat {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e2e8f0;
+}
