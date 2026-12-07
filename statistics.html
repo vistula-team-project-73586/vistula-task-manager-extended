@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Statistics</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .stat { background: #fff; border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .stat .label { font-size: .85em; color: #52606d; }
+    .stat .value { font-size: 1.8em; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e4e7eb; }
+    td.num, th.num { text-align: right; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Task Statistics</h1>
+      <p>Statistics page implemented by student ID: <strong id="contributor-id">72865</strong></p>
+      <a href="index.html">&larr; Back to Task Manager</a>
+    </header>
+
+    <button type="button" id="refresh-btn">Refresh Statistics</button>
+    <p id="stats-status" role="status"></p>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Total tasks</div><div class="value" id="total">–</div></div>
+      <div class="stat"><div class="label">Completed</div><div class="value" id="completed">–</div></div>
+      <div class="stat"><div class="label">Incomplete</div><div class="value" id="incomplete">–</div></div>
+      <div class="stat"><div class="label">Completed %</div><div class="value" id="percent">–</div></div>
+    </div>
+
+    <h2>Tasks per category</h2>
+    <table>
+      <thead><tr><th>Category</th><th class="num">Tasks</th></tr></thead>
+      <tbody id="per-category"></tbody>
+    </table>
+  </main>
+
+  <script>
+    // Statistics are calculated in the browser from live data retrieved through the Supabase REST API.
+    // Nothing is hardcoded: every click on "Refresh Statistics" downloads the current rows again.
+    let API_URL = '';
+    let HEADERS = {};
+    const statusEl = document.getElementById('stats-status');
+
+    async function get(path) {
+      const res = await fetch(API_URL + path, { headers: HEADERS, cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function refreshStatistics() {
+      statusEl.textContent = 'Loading…';
+      statusEl.className = '';
+      try {
+        // GET /categories?select=id,name   and   GET /tasks?select=completed,category_id
+        const [categories, tasks] = await Promise.all([
+          get('/categories?select=id,name&order=name.asc'),
+          get('/tasks?select=completed,category_id')
+        ]);
+
+        const total = tasks.length;
+        const completed = tasks.filter(t => t.completed).length;
+        const incomplete = total - completed;
+        const percent = total === 0 ? 0 : (completed / total) * 100;
+
+        document.getElementById('total').textContent = total;
+        document.getElementById('completed').textContent = completed;
+        document.getElementById('incomplete').textContent = incomplete;
+        document.getElementById('percent').textContent = percent.toFixed(1) + '%';
+
+        // Count tasks per category (categories with 0 tasks are shown too)
+        const counts = new Map(categories.map(c => [c.id, 0]));
+        let uncategorised = 0;
+        for (const t of tasks) {
+          if (t.category_id != null && counts.has(t.category_id)) counts.set(t.category_id, counts.get(t.category_id) + 1);
+          else uncategorised++;
+        }
+
+        const tbody = document.getElementById('per-category');
+        tbody.innerHTML = '';
+        const addRow = (name, n) => {
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.textContent = name;
+          const tdNum = document.createElement('td');
+          tdNum.className = 'num';
+          tdNum.textContent = n;
+          tr.append(tdName, tdNum);
+          tbody.appendChild(tr);
+        };
+        for (const c of categories) addRow(c.name, counts.get(c.id));
+        if (uncategorised > 0) addRow('(no category)', uncategorised);
+
+        statusEl.textContent = 'Updated at ' + new Date().toLocaleTimeString();
+        statusEl.className = 'ok';
+      } catch (err) {
+        statusEl.textContent = 'Could not load statistics. ' + err.message;
+        statusEl.className = 'error';
+      }
+    }
+
+    async function init() {
+      try {
+        const config = await (await fetch('config.json', { cache: 'no-store' })).json();
+        API_URL = config.supabaseUrl.replace(/\/$/, '') + '/rest/v1';
+        HEADERS = { apikey: config.supabasePublishableKey };
+        document.getElementById('refresh-btn').addEventListener('click', refreshStatistics);
+        await refreshStatistics();
+      } catch (err) {
+        statusEl.textContent = 'Configuration error: ' + err.message;
+        statusEl.className = 'error';
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
