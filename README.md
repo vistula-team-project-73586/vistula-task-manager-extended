@@ -107,5 +107,7 @@ The main page shows the last GET request under "Filter Tasks", so the requests c
 
 ## Pull Requests
 
-- Statistics page added to my repository by my partner: PASTE_LINK_TO_MERGED_PR_IN_MY_REPO
-- Statistics page I added to my partner's repository: PASTE_LINK_TO_MERGED_PR_IN_PARTNER_REPO
+## Pull Requests
+
+- Statistics page added to my repository by my partner (72865): https://github.com/vistula-team-project-73586/vistula-task-manager-extended/pull/1
+- Statistics page I added to my partner's repository: https://github.com/vistula-team-project-72865/vistula-task-manager-extended/pull/1
