@@ -139,7 +139,7 @@ function showTasks() {
             description = task.description;
         }
 
-        html += "<li class='task'>" +
+        html += "<li class='task' style='background-color: " + task.color + "'>" +
             "<h3>" + task.title + "</h3>" +
             "<p><span class='category-badge'>" + task.categories.name + "</span> " + statusText + "</p>" +
             "<p>" + description + "</p>" +
@@ -163,7 +163,8 @@ async function saveTask(event) {
     const task = {
         title: document.getElementById("task-title").value,
         description: document.getElementById("task-description").value,
-        category_id: Number(document.getElementById("task-category").value)   // foreign key
+        category_id: Number(document.getElementById("task-category").value),   // foreign key
+        color: document.getElementById("task-color").value
     };
 
     let response;
@@ -207,6 +208,7 @@ function startEditing(id) {
     document.getElementById("task-title").value = task.title;
     document.getElementById("task-description").value = task.description;
     document.getElementById("task-category").value = task.category_id;
+    document.getElementById("task-color").value = task.color;
 
     document.getElementById("form-title").textContent = "Edit Task";
     document.getElementById("save-button").textContent = "Save Changes";

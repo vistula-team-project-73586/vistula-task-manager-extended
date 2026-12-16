@@ -22,7 +22,8 @@ CREATE TABLE tasks (
     title       TEXT NOT NULL,                                    -- required
     description TEXT,                                             -- optional (can be NULL)
     completed   BOOLEAN NOT NULL DEFAULT false,                   -- default false
-    category_id BIGINT NOT NULL REFERENCES categories(id)         -- FOREIGN KEY -> categories.id
+    category_id BIGINT NOT NULL REFERENCES categories(id),         -- FOREIGN KEY -> categories.id
+    color       TEXT DEFAULT '#ffffff'                            -- colour of the task
 );
 
 -- One-to-many relationship:
