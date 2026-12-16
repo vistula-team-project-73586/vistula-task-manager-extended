@@ -137,3 +137,10 @@ td {
 th {
     background-color: #e2e8f0;
 }
+
+input[type="color"] {
+    width: 60px;
+    height: 40px;
+    padding: 2px;
+    cursor: pointer;
+}
